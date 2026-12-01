@@ -22,14 +22,14 @@ do
 
     if [ ${instance} != "frontend" ]; then
         IP=$( aws ec2 describe-instances \
-        --instance-ids i-07484c089a159db39 \
+        --instance-ids $Instance_id \
         --query 'Reservations[*].Instances[*].PublicIpAddress' \
         --output text
         )
         r53_record="${instance}.${domain_name}"
     else
         IP=$( aws ec2 describe-instances \
-        --instance-ids i-07484c089a159db39 \
+        --instance-ids $Instance_id \
         --query 'Reservations[*].Instances[*].PrivateIpAddress' \
         --output text)
         r53_record="${domain_name}"
