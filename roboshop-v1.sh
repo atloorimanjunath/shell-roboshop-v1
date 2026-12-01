@@ -20,7 +20,7 @@ do
 
     echo "$instance and Instance $Instance_id"
 
-    if [ ${instance} -ne "frontended" ]; then
+    if [ ${instance} -ne "frontend" ]; then
         IP=$(aws ec2 describe-instances \
         --instance-ids i-07484c089a159db39 \
         --query 'Reservations[*].Instances[*].PublicIpAddress' \
@@ -43,10 +43,10 @@ do
             "Name": "'${r53_record}'",
             "Type": "A",
             "TTL": 1,
-            "ResourceRecords": [{"Value": "'${IP}"'}]
+            "ResourceRecords": [{"Value": "'${IP}'"}]
         }
         }]
     }'
 
-    echo "record for r53: ${instance}
+    echo "record for r53: ${instance}"
 done
