@@ -32,10 +32,10 @@ do
         --instance-ids $Instance_id \
         --query 'Reservations[*].Instances[*].PublicIpAddress' \
         --output text)
-        r53_record="${domain_name} and ${r53_record}"
+        r53_record="${domain_name}"
     fi
 
     
 
-    echo "$instance Ip ${IP}"
+    echo "$instance Ip ${IP} and ${r53-record}"
 done
