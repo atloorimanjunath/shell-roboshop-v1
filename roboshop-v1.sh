@@ -17,5 +17,7 @@ do
     --query "Instances[0].InstanceId" \
     --output text
     )
-    
+
+    echo "$instance and Instance $Instance_id
+
 done
