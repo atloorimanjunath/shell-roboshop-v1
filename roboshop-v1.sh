@@ -18,6 +18,6 @@ do
     --output text
     )
 
-    echo "$instance and Instance $Instance_id
+    echo "$instance and Instance $Instance_id"
 
 done
