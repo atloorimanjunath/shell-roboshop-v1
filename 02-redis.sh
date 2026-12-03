@@ -41,5 +41,4 @@ validate $? "redis config"
 systemctl enable redis &>> $logs_file
 systemctl start redis &>> $logs_file
 
-
 echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
