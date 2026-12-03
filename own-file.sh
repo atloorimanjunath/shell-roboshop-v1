@@ -5,7 +5,7 @@ instances="t3.micro"
 domain_name="manjudev.store"
 hosted_zone_id="Z08059403V39DFHFYYXG0"
 
-for instance in {1..4}
+for instance in $@
 do 
 echo "$instance"
 done
