@@ -38,6 +38,6 @@ validate $? "rabbitmq installin"
 
 rabbitmqctl add_user roboshop roboshop123
 rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*"
-validate $? "set username and passed"
+validate $? "set username and passwd"
 
 echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
