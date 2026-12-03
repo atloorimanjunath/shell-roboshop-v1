@@ -19,20 +19,33 @@ instanceId=$( aws ec2 run-instances \
 echo "$instanceId"
 
     if [ ${instance} != "frontend" ]; then
-        ID=$( aws ec2 describe-instances \
+        IP=$( aws ec2 describe-instances \
         --instance-ids ${instanceId} \
         --query 'Reservations[*].Instances[*].PrivateIpAddress' \
         --output text 
         )
-        echo "${instance} id: ${ID}"
+        r53_record= "${instance}.${domain_name}"
     else
-       ID=$( aws ec2 describe-instances \
+       IP=$( aws ec2 describe-instances \
             --instance-ids ${instanceId} \
             --query 'Reservations[*].Instances[*].PublicIpAddress' \
             --output text
            )
-        echo "${instance} id: ${ID}"
+        r53_record= "${domain_name}"
     fi
 
-    
+    #update route 53 record with domain
+    aws route53 change-resource-record-sets \
+    --hosted-zone-id ${hosted_zone_id} \
+    --change-batch '{
+        "Changes": [{
+        "Action": "UPSERT",
+        "ResourceRecordSet": {
+            "Name": "'${r53_record}'",
+            "Type": "A",
+            "TTL": 1,
+            "ResourceRecords": [{"Value": "'${IP}'"}]
+        }
+        }]
+    }'
 done
