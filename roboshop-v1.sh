@@ -2,41 +2,37 @@
 
 ami_id="ami-0055977a6e828a4f4"
 instance_type="t3.micro"
-domain_name="manjudev.store"
-hosted_zone_id="Z08059403V39DFHFYYXG0"
-
+domain_name="daws92s.store"
+hosted_zone_id="Z01595761DU8O4AX48D6A"
 
 for instance in $@
 do
-    echo "creating-instance $instance"
-    Instance_id=$( aws ec2 run-instances \
-    --image-id $ami_id \
-    --instance-type $instance_type \
-    --security-groups "roboshop-common" "roboshop-${instance}" \
-    --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-${instance}}]" \
-    --query "Instances[0].InstanceId" \
-    --output text
+    echo "Creating instance: $instance"
+
+    instance_id=$(aws ec2 run-instances \
+            --image-id $ami_id \
+            --instance-type $instance_type \
+            --security-groups "roboshop-common" "roboshop-$instance" \
+            --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-$instance}]" \
+            --query 'Instances[0].InstanceId' \
+            --output text
     )
 
-    echo "$instance and Instance Id: $Instance_id"
+    echo "$instance instance ID: $instance_id"
 
-    if [ ${instance} != "frontend" ]; then
-        IP=$( aws ec2 describe-instances \
-        --instance-ids $Instance_id \
-        --query 'Reservations[*].Instances[*].PrivateIpAddress' \
-        --output text)
-        echo "private $IP"
+    if [ $instance != "frontend" ]; then
+        IP=$( aws ec2 describe-instances --instance-ids $instance_id \
+             --query 'Reservations[].Instances[].PrivateIpAddress' --output text
+        )
         r53_record="${instance}.${domain_name}"
     else
-        IP=$( aws ec2 describe-instances \
-        --instance-ids $Instance_id \
-        --query 'Reservations[*].Instances[*].PublicIpAddress' \
-        --output text)
-        echo "public $IP"
+        IP=$( aws ec2 describe-instances --instance-ids $instance_id \
+             --query 'Reservations[].Instances[].PublicIpAddress' --output text
+        )
         r53_record="${domain_name}"
     fi
 
-#Update r53 record
+    # update R53 record
     echo "Record: ${r53_record}"
     aws route53 change-resource-record-sets \
     --hosted-zone-id $hosted_zone_id \
@@ -53,7 +49,6 @@ do
             }
         ]
     }'
-    
-    echo "${instance} r53_record: ${r53_record}"
-    
+
+    echo "Updated R53 record for $instance"
 done
