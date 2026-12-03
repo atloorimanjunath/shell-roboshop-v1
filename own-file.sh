@@ -15,12 +15,11 @@ instanceId=$( aws ec2 run-instances \
     --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-${instance}}]" \
     --query 'Instances[0].InstanceId' \
     --output text
- 
 )
-echo "instance: ${instanceId}"
+    echo "instance: ${instanceId}"
 
-if [ $instance -ne "frontend" ]; then
-echo "backend or data base"
-else
-echo "frontend"
+    if [ $instance -ne "frontend" ]; then
+    echo "backend or data base"
+    else
+    echo "frontend"
 done
