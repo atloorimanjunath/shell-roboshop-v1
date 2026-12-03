@@ -36,5 +36,8 @@ validate $? "add rabbitmq repos file"
 dnf install erlang rabbitmq-server -y &>> $logs_file
 validate $? "rabbitmq installin"
 
+rabbitmqctl add_user roboshop roboshop123
+rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*"
+validate $? "set username and passed"
 
 echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
