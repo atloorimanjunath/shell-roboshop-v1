@@ -34,7 +34,8 @@ do
         --output text)
         r53_record="${domain_name}"
     fi
-echo "ip4 address: ${IP}"
+
+    echo "ip4 address: ${IP}"
     echo "${instance} r53_record: ${r53_record}"
     aws route53 change-resource-record-sets \
     --hosted-zone-id ${hosted_zone_id} \
