@@ -31,17 +31,17 @@ echo "$(timestamp) [INFO] ====script started time ====" | tee -a $logs_file
 cp mongo.repo /etc/yum.repos.d/mongo.repo
 validate $? "mongodb repo"
 
-dnf install mongodb-org -y &>>logs_file
+dnf install mongodb-org -y &>>$logs_file
 validate $? "mongodb instalation"
 
 systemctl enable mongod
 systemctl start mongod
 validate $? "mongodb enable and start"
 
-sed -i 's/127.0.0.1/0.0.0.0/' /etc/mongod.conf
+sed -i 's/127.0.0.1/0.0.0.0/' /etc/mongod.conf &>> $logs_file
 validate $? "mongodb.conf"
 
-systemctl restart mongod &>>logs_file
-systemctl status mongod  &>>logs_file
+systemctl restart mongod &>> $logs_file
+systemctl status mongod  &>> $logs_file
 
 echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
