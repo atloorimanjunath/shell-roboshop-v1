@@ -15,7 +15,7 @@ do
     --security-groups "roboshop-common" "roboshop-${instance}" \
     --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-${instance}}]" \
     --query "Instances[0].InstanceId" \
-    --output text)
+    --output text )
 
     echo "$instance and Instance Id: $Instance_id"
 
@@ -23,7 +23,7 @@ do
         IP=$( aws ec2 describe-instances \
         --instance-ids $Instance_id \
         --query 'Reservations[*].Instances[*].PrivateIpAddress' \
-        --output text)
+        --output text )
         r53_record="${instance}.${domain_name}"
     else
         IP=$( aws ec2 describe-instances \
