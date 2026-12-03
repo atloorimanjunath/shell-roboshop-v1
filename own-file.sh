@@ -12,7 +12,7 @@ InstanceId=$( aws ec2 run-instances \
     --count 1 \
     --instance-type ${instance_type} \
     --security-groups "roboshop-common" "roboshop-mongodb" \
-    --tag-specifications 'ResourceType=instance,Tags=[{Key=Name,Value=mongodb}]'
+    --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-${instance}}]"
  
 
 )
