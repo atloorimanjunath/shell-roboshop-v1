@@ -19,7 +19,7 @@ instanceId=$( aws ec2 run-instances \
 )
 echo "instance: ${instanceId}"
 
-if [ $instance -ne "frontend" ];
+if [ $instance -ne "frontend" ]; then
 echo "backend or data base"
 else
 echo "frontend"
