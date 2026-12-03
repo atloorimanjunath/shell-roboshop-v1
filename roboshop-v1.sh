@@ -9,7 +9,7 @@ hosted_zone_id="Z08059403V39DFHFYYXG0"
 for instance in $@
 do
     echo "creating-instance $instance"
-    Instance_id=$(aws ec2 run-instances \
+    Instance_id=$( aws ec2 run-instances \
     --image-id $ami_id \
     --instance-type $instance_type \
     --security-groups "roboshop-common" "roboshop-${instance}" \
@@ -37,6 +37,7 @@ do
 
     echo "ip4 address: ${IP}"
     echo "${instance} r53_record: ${r53_record}"
+
     aws route53 change-resource-record-sets \
     --hosted-zone-id ${hosted_zone_id} \
     --change-batch '{
