@@ -24,14 +24,14 @@ echo "$instanceId"
         --query 'Reservations[*].Instances[*].PrivateIpAddress' \
         --output text 
         )
-        r53_record= "${instance}.${domain_name}"
+        r53_record="${instance}.${domain_name}"
     else
        IP=$( aws ec2 describe-instances \
             --instance-ids ${instanceId} \
             --query 'Reservations[*].Instances[*].PublicIpAddress' \
             --output text
            )
-        r53_record= "${domain_name}"
+        r53_record="${domain_name}"
     fi
 
     #update route 53 record with domain
