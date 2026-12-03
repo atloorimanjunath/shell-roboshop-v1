@@ -17,22 +17,21 @@ instanceId=$( aws ec2 run-instances \
     --output text 
     )
 
-    echo "instance: ${instanceId}"
 
     if [ ${instance} != "frontend" ]; then
         ID=$( aws ec2 describe-instances \
         --instance-ids ${instanceId} \
         --query 'Reservations[*].Instances[*].PrivateIpAddress' \
-        --output text )
-        
-        echo "${instance}.${ID}"
+        --output text 
+        )
+        echo "${instance} id: ${ID}"
     else
        ID=$( aws ec2 describe-instances \
             --instance-ids ${instanceId} \
             --query 'Reservations[*].Instances[*].PublicIpAddress' \
-            --output text )
-
-        echo "${instance}.${ID}"
+            --output text
+           )
+        echo "${instance} id: ${ID}"
     fi
 
     
