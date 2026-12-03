@@ -7,14 +7,15 @@ hosted_zone_id="Z08059403V39DFHFYYXG0"
 
 for instance in $@
 do
-InstanceId=$( aws ec2 run-instances \
+instanceId=$( aws ec2 run-instances \
     --image-id ${ami_id} \
     --count 1 \
     --instance-type ${instance_type} \
     --security-groups "roboshop-common" "roboshop-mongodb" \
-    --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-${instance}}]"
+    --tag-specifications "ResourceType=instance,Tags=[{Key=Name,Value=roboshop-${instance}}]" \
+    --query 'Instances[0].InstanceId' \
+    --output text
  
-
 )
-
+echo "instance: ${instanceId}
 done
