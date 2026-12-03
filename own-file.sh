@@ -17,5 +17,5 @@ instanceId=$( aws ec2 run-instances \
     --output text
  
 )
-echo "instance: ${instanceId}
+echo "instance: ${instanceId}"
 done
