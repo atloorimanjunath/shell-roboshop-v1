@@ -16,7 +16,7 @@ instanceId=$( aws ec2 run-instances \
     --query 'Instances[0].InstanceId' \
     --output text 
     )
-
+echo "$instanceId"
 
     if [ ${instance} != "frontend" ]; then
         ID=$( aws ec2 describe-instances \
