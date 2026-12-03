@@ -18,7 +18,7 @@ do
     --output text
     )
 
-    echo "$instance and Instance $Instance_id"
+    echo "$instance and Instance Id: $Instance_id"
 
     if [ ${instance} != "frontend" ]; then
         IP=$( aws ec2 describe-instances \
