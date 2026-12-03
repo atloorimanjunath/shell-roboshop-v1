@@ -48,4 +48,6 @@ echo "$instanceId"
         }
         }]
     }'
+
+    echo "$instance r53-record: $r53_record"
 done
