@@ -45,7 +45,7 @@ if [ $? -ne 0 ]; then
     rabbitmqctl add_user roboshop roboshop123 &>> $logs_file
     validate $? "rabbitmq user create"
 else
-    validate $? "rabbitmq user already exited"
+    echo -e "$(timestamp) ===[INFO]=== RabbitMq user already exit...${G}SUCCESS${N}..."
 fi
 
 rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*"
