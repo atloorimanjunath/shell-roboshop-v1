@@ -36,9 +36,15 @@ dnf install nodejs -y &>> $logs_file
 validate $? "catalouge enable and install"
 
 node -v
-useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logs_file
-validate $? "catalouge user create"
 
+sudo id "roboshop"
+
+if[ $? -ne 0 ]; then
+    useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logs_file
+    validate $? "catalouge user create"
+else
+    echo "$(timestamp) === catalouge user already exit...."
+fi
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
 echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
