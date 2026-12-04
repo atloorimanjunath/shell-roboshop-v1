@@ -48,7 +48,8 @@ else
     echo -e "$(timestamp) ===[INFO]=== RabbitMq user already exit...${G}SUCCESS${N}..."
 fi
 
-rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*"
+rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*" &>> $logs_file
 validate $? "set username and passwd"
 
+echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
 echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
