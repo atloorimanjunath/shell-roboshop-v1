@@ -46,5 +46,13 @@ else
     echo "$(timestamp) === catalouge user already exit...."
 fi
 
+mkdir /app &>> $logs_file
+validate $? "app created"
+curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip &>> $logs_file
+validate $? "dwonloaded the catalouge code files"
+cd /app
+unzip /tmp/catalogue.zip 
+
+
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
 echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
