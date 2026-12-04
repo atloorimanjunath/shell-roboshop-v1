@@ -53,7 +53,7 @@ curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/robosho
 validate $? "dwonloaded the catalouge code files"
 cd /app
 unzip /tmp/catalogue.zip 
-
+validate $? "unzip the files"
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
 echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
