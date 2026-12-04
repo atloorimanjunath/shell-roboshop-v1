@@ -34,9 +34,11 @@ cp rabbitmq.repo /etc/yum.repos.d/rabbitmq.repo &>> $logs_file
 validate $? "add rabbitmq repos file"
 
 dnf install erlang rabbitmq-server -y &>> $logs_file
-validate $? "rabbitmq installin"
+validate $? "rabbitmq installion"
 
 rabbitmqctl add_user roboshop roboshop123
+validate $? "rabbitmq add user"
+
 rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*"
 validate $? "set username and passwd"
 
