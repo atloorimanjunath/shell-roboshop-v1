@@ -36,6 +36,10 @@ validate $? "add rabbitmq repos file"
 dnf install erlang rabbitmq-server -y &>> $logs_file
 validate $? "rabbitmq installion"
 
+systemctl enable rabbitmq-server &>> $logs_file
+systemctl start rabbitmq-server &>> $logs_file
+validate $? "rabbitmq start and enable"
+
 rabbitmqctl add_user roboshop roboshop123
 validate $? "rabbitmq add user"
 
