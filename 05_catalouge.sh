@@ -37,13 +37,13 @@ validate $? "catalouge enable and install"
 
 node -v
 
-sudo id "roboshop"
+sudo id "roboshop" &>> $logs_file
 
 if [ $? -ne 0 ]; then
     useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logs_file
     validate $? "catalouge user create"
 else
-    echo "$(timestamp) === catalouge user already exit...."
+    echo -e "$(timestamp) catalouge user already exit...${Y}[INFO]${N}"
 fi
 
 mkdir /app &>> $logs_file
