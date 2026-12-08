@@ -62,11 +62,12 @@ validate $? "change dir app"
 unzip /tmp/catalogue.zip 
 validate $? "unzip the files"
 
-npm install
-validate $? "npm install....." &>> $logs_file
+npm install &>> $logs_file
+validate $? "npm install....." 
 
-sed -i "s/DOMAIN_NAME/${domain_name}/g" $scripts_dir/catalogue.service &>> $logs_file
-cp $scripts_dir/catalogue.service /etc/systemd/system/catalogue.service &>> $logs_file
+sed -i "s/DOMAIN_NAME/${domain_name}/g" "$scripts_dir/catalogue.service" &>> $logs_file
+
+cp "$scripts_dir/catalogue.service" "/etc/systemd/system/catalogue.service" &>> $logs_file
 validate $? "change configuration file"
 
 systemctl daemon-reload &>> $logs_file
@@ -76,7 +77,7 @@ validate $? "enable and start catalogue"
 
 #load master data
 
-cp mongo.repo /etc/yum.repos.d/mongo.repo &>> $logs_file
+cp $scripts_dir/mongo.repo /etc/yum.repos.d/mongo.repo &>> $logs_file
 validate $? "add the mongodb repo to catalogue"
 
 dnf install mongodb-mongosh -y &>> $logs_file
