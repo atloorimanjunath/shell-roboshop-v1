@@ -3,6 +3,7 @@
 user_id=$(id -u)
 logs_folder="/var/log/catalouge"
 logs_file="${logs_folder}/${0}.log"
+domain_name="manjudev.store"
 R="\e[31m"
 G="\e[32m"
 Y="\e[33m"
@@ -57,6 +58,38 @@ validate $? "change dir app"
 
 unzip /tmp/catalogue.zip 
 validate $? "unzip the files"
+
+cd /app
+npm install
+validate $? "install npm" &>> $logs_file
+
+sed -i "s/DOMAIN_NAME/mongodb.${domain_name}/g" catalogue.service 2>> $logs_file
+validate $? "change configuration file"
+
+systemctl daemon-reload &>> $logs_file
+systemctl enable catalogue &>> $logs_file
+systemctl start  catalogue &>> $logs_file
+validate $? "enable and start catalogue"
+
+#load master data
+
+cp mongo.repo /etc/yum.repos.d/mongo.repo &>> $logs_file
+validate $? "add the mongodb repo to catalogue"
+
+dnf install mongodb-mongosh -y &>> $logs_file
+validate $? "install mongodb"
+
+product_count=mongosh --host mongodb.${domain_name} --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> $logs_file
+if [ $product_count eq 11]; then
+    echo "[INFO] products already loaded...."
+else
+    mongosh --host mongodb.${domain_name} </app/db/master-data.js &>> $logs_file
+    validate $? "products are loding.."
+fi
+
+systemctl restart caatalogue
+systemctl status catalogue
+
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
 echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
