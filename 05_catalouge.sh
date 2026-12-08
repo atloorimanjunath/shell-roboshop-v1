@@ -84,14 +84,14 @@ dnf install mongodb-mongosh -y &>> $logs_file
 validate $? "install mongodb"
 
 product_count=mongosh --host mongodb.${domain_name} --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> $logs_file
-if [ $product_count eq 11]; then
+if [ $product_count eq 11 ]; then
     echo "[INFO] products already loaded...."
 else
     mongosh --host mongodb.${domain_name} </app/db/master-data.js &>> $logs_file
     validate $? "products are loding.."
 fi
 
-systemctl restart caatalogue
+systemctl restart catalogue
 systemctl status catalogue
 
 
