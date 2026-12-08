@@ -45,7 +45,7 @@ if [ $? -ne 0 ]; then
     useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logs_file
     validate $? "USER user create"
 else
-    echo -e "$(timestamp) catalouge user already exit...${Y}[INFO]${N}"
+    echo -e "$(timestamp) user user already exit...${Y}[INFO]${N}"
 fi
 
 rm -rf /app
@@ -76,8 +76,8 @@ systemctl start  user &>> $logs_file
 validate $? "enable and start user"
 
 
-systemctl restart catalogue &>> $logs_file
-systemctl status catalogue &>> $logs_file
+systemctl restart user &>> $logs_file
+systemctl status user &>> $logs_file
 curl http://localhost:8080/health 
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
