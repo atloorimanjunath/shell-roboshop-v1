@@ -61,7 +61,6 @@ validate $? "change dir app"
 unzip /tmp/catalogue.zip 
 validate $? "unzip the files"
 
-cd /app
 npm install
 validate $? "install npm" &>> $logs_file
 
