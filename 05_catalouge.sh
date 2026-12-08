@@ -91,8 +91,8 @@ else
     echo "$(timestamp) [INFO] products already loaded...."
 fi
 
-systemctl restart catalogue
-systemctl status catalogue
+systemctl restart catalogue &>> $logs_file
+systemctl status catalogue &>> $logs_file
 
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
