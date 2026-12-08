@@ -62,7 +62,7 @@ unzip /tmp/catalogue.zip
 validate $? "unzip the files"
 
 npm install
-validate $? "npm install" &>> $logs_file
+validate $? "npm install....." &>> $logs_file
 
 sed -i "s/DOMAIN_NAME/${domain_name}/g" catalogue.service 2>> $logs_file
 validate $? "change configuration file"
