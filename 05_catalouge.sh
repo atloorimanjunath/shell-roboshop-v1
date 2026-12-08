@@ -4,6 +4,7 @@ user_id=$(id -u)
 logs_folder="/var/log/catalouge"
 logs_file="${logs_folder}/${0}.log"
 domain_name="manjudev.store"
+scripts_dir=$(dirname $(realpath "$0"))
 R="\e[31m"
 G="\e[32m"
 Y="\e[33m"
@@ -64,8 +65,8 @@ validate $? "unzip the files"
 npm install
 validate $? "npm install....." &>> $logs_file
 
-sed -i "s/DOMAIN_NAME/${domain_name}/g" catalogue.service &>> $logs_file
-cp catalogue.service /etc/systemd/system/catalogue.service &>> $logs_file
+sed -i "s/DOMAIN_NAME/${domain_name}/g" $scripts_dir/catalogue.service &>> $logs_file
+cp $scripts_dir/catalogue.service /etc/systemd/system/catalogue.service &>> $logs_file
 validate $? "change configuration file"
 
 systemctl daemon-reload &>> $logs_file
