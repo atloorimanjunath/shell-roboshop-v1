@@ -64,7 +64,8 @@ validate $? "unzip the files"
 npm install
 validate $? "npm install....." &>> $logs_file
 
-sed -i "s/DOMAIN_NAME/${domain_name}/g" /etc/systemd/system/catalogue.service &>> $logs_file
+sed -i "s/DOMAIN_NAME/${domain_name}/g" catalogue.service &>> $logs_file
+cp catalogue.service /etc/systemd/system/catalogue.service &>> $logs_file
 validate $? "change configuration file"
 
 systemctl daemon-reload &>> $logs_file
