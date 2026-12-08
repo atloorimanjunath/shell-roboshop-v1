@@ -47,6 +47,8 @@ else
     echo -e "$(timestamp) catalouge user already exit...${Y}[INFO]${N}"
 fi
 
+rm -rf /app
+
 mkdir -p /app &>> $logs_file
 validate $? "app created"
 
