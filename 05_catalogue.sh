@@ -72,7 +72,7 @@ validate $? "change configuration file"
 
 systemctl daemon-reload &>> $logs_file
 systemctl enable catalogue &>> $logs_file
-systemctl start  catalogue &>> $logs_file
+systemctl start catalogue &>> $logs_file
 validate $? "enable and start catalogue"
 
 #load master data
