@@ -1,7 +1,7 @@
 #!/bin/bash
 
 user_id=$(id -u)
-logs_folder="/var/log/user"
+logs_folder="/var/log/roboshop"
 logs_file="${logs_folder}/${0}.log"
 domain_name="manjudev.store"
 scripts_dir=$(dirname "$(realpath "$0")")
@@ -72,7 +72,7 @@ validate $? "change configuration file"
 
 systemctl daemon-reload &>> $logs_file
 systemctl enable user &>> $logs_file
-systemctl start  user &>> $logs_file
+systemctl start user &>> $logs_file
 validate $? "enable and start user"
 
 
