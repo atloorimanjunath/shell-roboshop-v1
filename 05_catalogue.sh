@@ -83,7 +83,7 @@ validate $? "add the mongodb repo to catalogue"
 dnf install mongodb-mongosh -y &>> $logs_file
 validate $? "install mongodb"
 
-product_count=mongosh --host mongodb.${domain_name} --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> $logs_file
+product_count=mongosh --host mongodb.${domain_name} --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' &>> $logs_file
 
 if [ "$product_count" == 0 ]; then
     gosh --host mongodb.${domain_name} </app/db/master-data.js &>> $logs_file
