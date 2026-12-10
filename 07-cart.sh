@@ -66,6 +66,7 @@ npm install &>> $logs_file
 validate $? "npm install....." 
 
 sed -i "s/DOMAIN_NAME/${domain_name}/g" "$scripts_dir/cart.service" &>> $logs_file
+validate $? "cart service config"
 
 cp "$scripts_dir/cart.service" "/etc/systemd/system/cart.service" &>> $logs_file
 validate $? "change configuration file"
