@@ -78,7 +78,6 @@ validate $? "enable and start cart"
 
 systemctl restart cart &>> $logs_file
 systemctl status cart &>> $logs_file
-curl http://localhost:8080/health 
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
 echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
