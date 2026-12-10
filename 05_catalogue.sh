@@ -93,8 +93,7 @@ else
 fi
 
 systemctl restart catalogue &>> $logs_file
-systemctl status catalogue &>> $logs_file
-curl http://localhost:8080/health &>> $logs_file
+validate $? "catalogue restart"
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
 echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
