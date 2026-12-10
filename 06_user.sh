@@ -79,7 +79,7 @@ validate $? "enable and start user"
 systemctl restart user &>> $logs_file
 systemctl status user &>> $logs_file
 
-curl http://localhost:8080/health
+
 
 echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
 echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
