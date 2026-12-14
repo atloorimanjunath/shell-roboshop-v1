@@ -16,40 +16,40 @@ fi
 mkdir -p $logs_folder
 
 timestamp(){
-    date "+%F %T"
+    date "+%F %T" 
 }
 
 validate(){
     if [ $1 -ne 0 ]; then
-        echo -e "${2}..${R}FAILED${N}" | tee -a $logs_file
+        echo -e "$(timestamp) [ERROR] ${2}..${R}FAILED${N}" | tee -a $logs_file
         exit 1
     else
-        echo -e "${2}..${G}SUCCESS${N}" | tee -a $logs_file
+        echo -e "$(timestamp) [INFO] ${2}..${G}SUCCESS${N}" | tee -a $logs_file
     fi
 }
 
-echo "$(timestamp) [INFO] ====script started time ====" | tee -a $logs_file
+echo "$(timestamp) [INFO] ==== Script started Execution =====" | tee -a $logs_file
 
-cp rabbitmq.repo /etc/yum.repos.d/rabbitmq.repo &>> $logs_file
-validate $? "add rabbitmq repos file"
+cp rabbitmq.repo /etc/yum.repos.d/rabbitmq.repo
+validate $? "Adding RabbitMQ repo"
 
 dnf install erlang rabbitmq-server -y &>> $logs_file
-validate $? "rabbitmq installion"
+validate $? "Installing RabbitMQ server"
 
 systemctl enable rabbitmq-server &>> $logs_file
 systemctl start rabbitmq-server &>> $logs_file
-validate $? "rabbitmq start and enable"
+validate $? "Starting and Enabling RabbitMQ Server"
 
-sudo rabbitmqctl list_users | grep -wq "roboshop"
+rabbitmqctl list_users | grep -qw "roboshop"
 if [ $? -ne 0 ]; then
     rabbitmqctl add_user roboshop roboshop123 &>> $logs_file
-    validate $? "rabbitmq user create"
+    validate $? "Creating RabbitMQ user for Roboshop"    
 else
-    echo -e "$(timestamp) ===[INFO]=== RabbitMq user already exit...${G}SUCCESS${N}..."
+    echo -e "$(timestamp) [INFO] RabbitMQ user already exist...${Y}SKIPPING${N}" 
 fi
 
 rabbitmqctl set_permissions -p / roboshop ".*" ".*" ".*" &>> $logs_file
-validate $? "set username and passwd"
+validate $? "Setting permissions for RabbitMQ user for Roboshop"
 
-echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
-echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
+echo "$(timestamp) [INFO] Script completed in $SECONDS seconds"
+echo "$(timestamp) [INFO] ==== Script completed Execution =====" | tee -a $logs_file
