@@ -15,9 +15,7 @@ fi
 
 mkdir -p $logs_folder
 
-timestamp(){
-    date "+%F %T"
-}
+echo "Script started execution at $(date +"%F %T")" &>> $logs_file
 
 validate(){
     if [ $1 -ne 0 ]; then
@@ -28,22 +26,19 @@ validate(){
     fi
 }
 
-echo "$(timestamp) [INFO] ====script started time ====" | tee -a $logs_file
 
 cp mongo.repo /etc/yum.repos.d/mongo.repo
-validate $? "mongodb repo"
+validate $? "Adding mongo repo"
 
-dnf install mongodb-org -y &>>$logs_file
-validate $? "mongodb instalation"
+dnf install mongodb-org -y &>> $logs_file
+validate $? "Install MongDB"
 
-systemctl enable mongod
-systemctl start mongod
-validate $? "mongodb enable and start"
+systemctl enable mongod &>> $logs_file
+systemctl start mongod &>> $logs_file
+validate $? "Enable and start MongoDB"
 
-sed -i 's/127.0.0.1/0.0.0.0/' /etc/mongod.conf &>> $logs_file
-validate $? "mongodb.conf"
+sed -i 's/127.0.0.1/0.0.0.0/g' /etc/mongod.conf
+validate $? "Updating remote connections to MongoDB"
 
-systemctl restart mongod &>> $logs_file
-systemctl status mongod  &>> $logs_file
-
-echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
+systemctl restart mongod
+validate $? "Restarting MongoDB"
