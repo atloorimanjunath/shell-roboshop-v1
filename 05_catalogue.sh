@@ -3,7 +3,7 @@
 user_id=$(id -u)
 logs_folder="/var/log/roboshop"
 logs_file="${logs_folder}/${0}.log"
-domain_name="manjudev.store"
+domain_name="daws92s.store"
 scripts_dir=$(dirname "$(realpath "$0")")
 R="\e[31m"
 G="\e[32m"
@@ -18,83 +18,75 @@ fi
 mkdir -p $logs_folder
 
 timestamp(){
-    date "+%F %T"
+    date "+%F %T" 
 }
 
 validate(){
     if [ $1 -ne 0 ]; then
-        echo -e "${2}..${R}FAILED${N}" | tee -a $logs_file
+        echo -e "$(timestamp) [ERROR] ${2}..${R}FAILED${N}" | tee -a $logs_file
         exit 1
     else
-        echo -e "${2}..${G}SUCCESS${N}" | tee -a $logs_file
+        echo -e "$(timestamp) [INFO] ${2}..${G}SUCCESS${N}" | tee -a $logs_file
     fi
 }
 
-echo "$(timestamp) [INFO] ====script started time ====" | tee -a $logs_file
+echo "$(timestamp) [INFO] ==== Script started Execution =====" | tee -a $logs_file
 
 dnf module disable nodejs -y &>> $logs_file
 dnf module enable nodejs:24 -y &>> $logs_file
 dnf install nodejs -y &>> $logs_file
-validate $? "catalogue enable and install"
+validate $? "Installing nodejs 24"
 
-node -v
-
-sudo id "roboshop" &>> $logs_file
-
+id roboshop &>> $logs_file
 if [ $? -ne 0 ]; then
     useradd --system --home /app --shell /sbin/nologin --comment "roboshop system user" roboshop &>> $logs_file
-    validate $? "catalogue user create"
+    validate $? "Creating system user"
 else
-    echo -e "$(timestamp) catalogue user already exit...${Y}[INFO]${N}"
+    echo -e "$(timestamp) [INFO] System user roboshop already exist...${Y}SKIPPING${N}"
 fi
 
 rm -rf /app
+validate $? "Removing old code"
 
-mkdir -p /app &>> $logs_file
-validate $? "app created"
+mkdir -p /app
+validate $? "Creating app directory"
 
 curl -L -o /tmp/catalogue.zip https://raw.githubusercontent.com/daws-92s/roboshop-documentation/refs/heads/main/artifacts/catalogue-v4.zip &>> $logs_file
-validate $? "dwonloaded the catalogue code files"
+validate $? "Downloading catalogue"
 
 cd /app
-validate $? "change dir app"
-
-unzip /tmp/catalogue.zip 
-validate $? "unzip the files"
+unzip /tmp/catalogue.zip &>> $logs_file
+validate $? "Unzipping catalogue"
 
 npm install &>> $logs_file
-validate $? "npm install....." 
+validate $? "Installing dependencies"
 
-sed -i "s/DOMAIN_NAME/${domain_name}/g" "$scripts_dir/catalogue.service" &>> $logs_file
-
-cp "$scripts_dir/catalogue.service" "/etc/systemd/system/catalogue.service" &>> $logs_file
-validate $? "change configuration file"
+sed -i "s/DOMAIN_NAME/$domain_name/g" "$scripts_dir/catalogue.service"
+cp "$scripts_dir/catalogue.service" /etc/systemd/system/catalogue.service
 
 systemctl daemon-reload &>> $logs_file
 systemctl enable catalogue &>> $logs_file
 systemctl start catalogue &>> $logs_file
-validate $? "enable and start catalogue"
+validate $? "Starting and enabling catalogue"
 
-#load master data
-
-cp $scripts_dir/mongo.repo /etc/yum.repos.d/mongo.repo &>> $logs_file
-validate $? "add the mongodb repo to catalogue"
+cp "$scripts_dir/mongo.repo" /etc/yum.repos.d/mongo.repo
+validate $? "Adding Mongo repo"
 
 dnf install mongodb-mongosh -y &>> $logs_file
-validate $? "install mongodb"
+validate $? "Installing MongoDB Client"
 
-product_count=$(mongosh --host mongodb.${domain_name} --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' &>> $logs_file)
+product_count=$(mongosh --host "mongodb.$domain_name" --quiet --eval 'db.getSiblingDB("catalogue").products.countDocuments()' 2>> $logs_file)
+validate $? "Connecting to MongoDB"
 
-if [ "$product_count" == 0 ]; then
-    gosh --host mongodb.${domain_name} </app/db/master-data.js &>> $logs_file
-    validate $? "products are loding...."
+if [ "$product_count" -eq 0 ]; then
+    mongosh --host "mongodb.$domain_name" </app/db/master-data.js &>> $logs_file
+    validate $? "Loading products"
 else
-    echo "$(timestamp) [INFO] products already loaded...."
+    echo -e "$(timestamp) [INFO] Products are already loaded...${Y}SKIPPING${N}"
 fi
 
-systemctl restart catalogue &>> $logs_file
-validate $? "catalogue restart"
+systemctl restart catalogue
+validate $? "Restarting Catalogue"
 
-
-echo "$(timestamp) [INFO] Script completed in $SECONDS seconds" | tee -a $logs_file
-echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
+echo "$(timestamp) [INFO] Script completed in $SECONDS seconds"
+echo "$(timestamp) [INFO] ==== Script completed Execution =====" | tee -a $logs_file
