@@ -16,29 +16,30 @@ fi
 mkdir -p $logs_folder
 
 timestamp(){
-    date "+%F %T"
+    date "+%F %T" 
 }
 
 validate(){
     if [ $1 -ne 0 ]; then
-        echo -e "${2}..${R}FAILED${N}" | tee -a $logs_file
+        echo -e "$(timestamp) [ERROR] ${2}..${R}FAILED${N}" | tee -a $logs_file
         exit 1
     else
-        echo -e "${2}..${G}SUCCESS${N}" | tee -a $logs_file
+        echo -e "$(timestamp) [INFO] ${2}..${G}SUCCESS${N}" | tee -a $logs_file
     fi
 }
 
-echo "$(timestamp) [INFO] ====script started time ====" | tee -a $logs_file
+echo "$(timestamp) [INFO] ==== Script started Execution =====" | tee -a $logs_file
 
 dnf module enable mysql:8.4 -y &>> $logs_file
-dnf install mysql-server -y &>> $logs_file
-validate $? "mysql install"
+dnf install mysql-server -y  &>> $logs_file
+validate $? "Installing MySQL server"
 
-systemctl enable mysqld &>> $logs_file
-systemctl start mysqld &>> $logs_file
-validate $? "mysql enable and start"
+systemctl enable mysqld  &>> $logs_file
+systemctl start mysqld
+validate $? "Start and Enable MySQL"
 
-mysql_secure_installation --set-root-pass RoboShop@1 &>> $logs_file
-validate $? "set the root passwd mysql"
+mysql_secure_installation --set-root-pass RoboShop@1  &>> $logs_file
+validate $? "Setup MySQL root password"
 
-echo "$(timestamp) [INFO] ====script ended time ====" | tee -a $logs_file
+echo "$(timestamp) [INFO] Script completed in $SECONDS seconds"
+echo "$(timestamp) [INFO] ==== Script completed Execution =====" | tee -a $logs_file
